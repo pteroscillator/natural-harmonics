@@ -116,7 +116,7 @@
             color: var(--border-hover);
             cursor: pointer;
             line-height: 0;
-            transition: color 0.3s;
+            transition: none; /* buttons never fade */
         }
 
         .menu-btn:hover,
@@ -158,11 +158,17 @@
             background: var(--border);
         }
 
+        .qr-link {
+            display: block;
+            width: 160px;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
         .qr {
             display: block;
             width: 160px;
             height: 160px;
-            margin: 0 auto;
         }
 
         .about {
@@ -174,10 +180,19 @@
             color: var(--text-dim);
         }
 
-        .version {
+        .credit {
             font-size: 11px;
+            line-height: 1.5;
             text-align: center;
             color: var(--text-dim);
+        }
+
+        .panel-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
         }
 
         .btn {
@@ -192,7 +207,7 @@
             text-decoration: none;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: none; /* buttons never fade */
         }
 
         .btn:hover {
@@ -202,6 +217,13 @@
 
         .panel .btn {
             width: 100%;
+        }
+
+        /* a link does not centre its text in height, a button does */
+        .panel a.btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         @media (max-width: 768px) {
@@ -298,7 +320,7 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: none; /* buttons never fade */
         }
 
         button:hover {
@@ -754,14 +776,21 @@
     </header>
 
     <div class="panel" id="panel" hidden>
-        <img src="pteroscillator-QRcode.svg" class="qr" width="160" height="160" alt="QR code to pteroscillator.github.io">
-        <div class="about">
+        <a class="qr-link" href="https://pteroscillator.github.io/"><img src="pteroscillator-QRcode.svg" class="qr" width="160" height="160" alt="QR code to pteroscillator.github.io"></a>
+        <a class="btn" href="https://pteroscillator.github.io/">Home</a>
+
+        <div class="panel-section about">
             <p>Most musical notes are not one tone but many: a fundamental, and fainter tones above it, at 2, 3, 4 times its frequency and so on. These are the natural harmonics. Their levels are a large part of what makes a flute and a violin sound different on the same note.</p>
             <p>Here, each one is a pure sine wave with its own fader: T is the fundamental, 1 to 15 are the harmonics above it. Under each fader are the fraction of a string that gives this tone, and its degree in the scale. The sign ≈ marks those that are furthest from the notes of a piano.</p>
             <p>Press Start, then raise the faders one by one. Base Freq moves the whole sound, M mutes, R resets.</p>
         </div>
-        <a class="btn exit-link" href="https://pteroscillator.github.io/">Exit</a>
-        <p class="version">v1.0.0</p>
+
+        <div class="panel-section credit">
+            <div>
+                <p>by pteroscillator</p>
+                <p>v1.0.1</p>
+            </div>
+        </div>
     </div>
 
     <div class="container">
